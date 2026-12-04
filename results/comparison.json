@@ -1,0 +1,83 @@
+{
+  "answer_only_step60": {
+    "template": "math.jinja",
+    "orig_accuracy": 0.5333333333333333,
+    "cf_accuracy": 0.51,
+    "pair_accuracy": 0.4266666666666667,
+    "cf_foil_rate": 0.03,
+    "see_f1_orig": 0.0,
+    "see_f1_cf": 0.0
+  },
+  "untrained": {
+    "template": "math.jinja",
+    "orig_accuracy": 0.21833333333333332,
+    "cf_accuracy": 0.19333333333333333,
+    "pair_accuracy": 0.10333333333333333,
+    "cf_foil_rate": 0.02,
+    "see_f1_orig": 0.0,
+    "see_f1_cf": 0.0
+  },
+  "untrained_i_see_prompt": {
+    "template": "i_see_math.jinja",
+    "orig_accuracy": 0.19333333333333333,
+    "cf_accuracy": 0.175,
+    "pair_accuracy": 0.10833333333333334,
+    "cf_foil_rate": 0.025,
+    "see_f1_orig": 0.2002700622391025,
+    "see_f1_cf": 0.19629064222814221
+  },
+  "grounding_step10": {
+    "template": "i_see_math.jinja",
+    "orig_accuracy": 0.22833333333333333,
+    "cf_accuracy": 0.23833333333333334,
+    "pair_accuracy": 0.15666666666666668,
+    "cf_foil_rate": 0.03333333333333333,
+    "see_f1_orig": 0.3844739057239057,
+    "see_f1_cf": 0.38818746993746994
+  },
+  "grounding_step10_plain_prompt": {
+    "template": "math.jinja",
+    "orig_accuracy": 0.22833333333333333,
+    "cf_accuracy": 0.23666666666666666,
+    "pair_accuracy": 0.14666666666666667,
+    "cf_foil_rate": 0.023333333333333334,
+    "see_f1_orig": 0.0,
+    "see_f1_cf": 0.0
+  },
+  "grounding_step20": {
+    "template": "i_see_math.jinja",
+    "orig_accuracy": 0.30833333333333335,
+    "cf_accuracy": 0.28833333333333333,
+    "pair_accuracy": 0.21166666666666667,
+    "cf_foil_rate": 0.028333333333333332,
+    "see_f1_orig": 0.5406004088504088,
+    "see_f1_cf": 0.5367415824915824
+  },
+  "grounding_step20_plain_prompt": {
+    "template": "math.jinja",
+    "orig_accuracy": 0.2683333333333333,
+    "cf_accuracy": 0.24833333333333332,
+    "pair_accuracy": 0.175,
+    "cf_foil_rate": 0.03333333333333333,
+    "see_f1_orig": 0.0,
+    "see_f1_cf": 0.0
+  },
+  "grounding_step60": {
+    "template": "i_see_math.jinja",
+    "orig_accuracy": 0.4816666666666667,
+    "cf_accuracy": 0.47833333333333333,
+    "pair_accuracy": 0.3883333333333333,
+    "cf_foil_rate": 0.03166666666666667,
+    "see_f1_orig": 0.7199090909090909,
+    "see_f1_cf": 0.7035352332852334
+  },
+  "grounding_step60_plain_prompt": {
+    "template": "math.jinja",
+    "orig_accuracy": 0.3416666666666667,
+    "cf_accuracy": 0.38,
+    "pair_accuracy": 0.24333333333333335,
+    "cf_foil_rate": 0.03333333333333333,
+    "see_f1_orig": 0.0,
+    "see_f1_cf": 0.0
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "model": "/path/to/.cache/huggingface/transformers/models--Qwen--Qwen2.5-VL-3B-Instruct/snapshots/66285546d2b821cf421d4f5eb2576359d3770cd3",
+  "template": "math.jinja",
+  "pairs": 600,
+  "responses": 1200,
+  "orig": {
+    "accuracy": 0.21833333333333332,
+    "correct": 131,
+    "foil_rate": 0.018333333333333333,
+    "see_f1": 0.0,
+    "see_exact": 0.0,
+    "think_boxed_format": 0.745,
+    "i_see_format": 0.0,
+    "truncated": 5
+  },
+  "cf": {
+    "accuracy": 0.19333333333333333,
+    "correct": 116,
+    "foil_rate": 0.02,
+    "see_f1": 0.0,
+    "see_exact": 0.0,
+    "think_boxed_format": 0.7283333333333334,
+    "i_see_format": 0.0,
+    "truncated": 11
+  },
+  "pair_accuracy": 0.10333333333333333,
+  "pair_correct": 62,
+  "orig_only": 69,
+  "cf_only": 54,
+  "same_answer_both_pictures": 0.06,
+  "per_family": {
+    "altitude_bisector": {
+      "pairs": 20,
+      "orig": 0,
+      "cf": 1,
+      "both": 0
+    },
+    "angles_at_point": {
+      "pairs": 20,
+      "orig": 9,
+      "cf": 10,
+      "both": 6
+    },
+    "chord_arc_sector": {
+      "pairs": 20,
+      "orig": 4,
+      "cf": 3,
+      "both": 1
+    },
+    "chords_angle": {
+      "pairs": 20,
+      "orig": 3,
+      "cf": 3,
+      "both": 1
+    },
+    "circle_chase": {
+      "pairs": 20,
+      "orig": 0,
+      "cf": 1,
+      "both": 0
+    },
+    "cyclic_quad": {
+      "pairs": 20,
+      "orig": 5,
+      "cf": 3,
+      "both": 3
+    },
+    "external_angles": {
+      "pairs": 20,
+      "orig": 0,
+      "cf": 0,
+      "both": 0
+    },
+    "inscribed_central": {
+      "pairs": 20,
+      "orig": 11,
+      "cf": 9,
+      "both": 4
+    },
+    "isosceles_chain": {
+      "pairs": 20,
+      "orig": 0,
+      "cf": 0,
+      "both": 0
+    },
+    "langley": {
+      "pairs": 20,
+      "orig": 0,
+      "cf": 2,
+      "both": 0
+    },
+    "parallel_transversal": {
+      "pairs": 20,
+      "orig": 7,
+      "cf": 7,
+      "both": 5
+    },
+    "polygon_diagonals_star": {
+      "pairs": 20,
+      "orig": 5,
+      "cf": 1,
+      "both": 1
+    },
+    "polygon_equilateral": {
+      "pairs": 20,
+      "orig": 2,
+      "cf": 0,
+      "both": 0
+    },
+    "power_of_point": {
+      "pairs": 20,
+      "orig": 2,
+      "cf": 1,
+      "both": 0
+    },
+    "pythagorean": {
+      "pairs": 20,
+      "orig": 10,
+      "cf": 7,
+      "both": 5
+    },
+    "quad_area": {
+      "pairs": 20,
+      "orig": 10,
+      "cf": 10,
+      "both": 9
+    },
+    "regular_polygon": {
+      "pairs": 20,
+      "orig": 9,
+      "cf": 4,
+      "both": 2
+    },
+    "semicircle_lunes": {
+      "pairs": 20,
+      "orig": 1,
+      "cf": 2,
+      "both": 1
+    },
+    "similar_triangles": {
+      "pairs": 20,
+      "orig": 6,
+      "cf": 6,
+      "both": 3
+    },
+    "square_circle_shaded": {
+      "pairs": 20,
+      "orig": 6,
+      "cf": 7,
+      "both": 5
+    },
+    "tangent_chord": {
+      "pairs": 20,
+      "orig": 1,
+      "cf": 2,
+      "both": 1
+    },
+    "tangent_radius": {
+      "pairs": 20,
+      "orig": 6,
+      "cf": 10,
+      "both": 5
+    },
+    "thales": {
+      "pairs": 20,
+      "orig": 8,
+      "cf": 7,
+      "both": 4
+    },
+    "triangle_area": {
+      "pairs": 20,
+      "orig": 3,
+      "cf": 1,
+      "both": 0
+    },
+    "triangle_bisectors": {
+      "pairs": 20,
+      "orig": 4,
+      "cf": 4,
+      "both": 1
+    },
+    "triangle_centers": {
+      "pairs": 20,
+      "orig": 1,
+      "cf": 3,
+      "both": 0
+    },
+    "triangle_exterior": {
+      "pairs": 20,
+      "orig": 3,
+      "cf": 3,
+      "both": 0
+    },
+    "two_cevians": {
+      "pairs": 20,
+      "orig": 2,
+      "cf": 1,
+      "both": 1
+    },
+    "two_polygons": {
+      "pairs": 20,
+      "orig": 5,
+      "cf": 0,
+      "both": 0
+    },
+    "two_tangents": {
+      "pairs": 20,
+      "orig": 8,
+      "cf": 8,
+      "both": 4
+    }
+  }
+}
