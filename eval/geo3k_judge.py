@@ -1,11 +1,11 @@
 """Geo3K (CFPO official test, Avg@8) judge for the synthetic-geometry step-60 models.
-Same rules as llm_judge/build_D.py + aggregate_D.py (math part, the 'judge' column of report table 15):
+Three-way rule (prompt and post-check are in eval/llm_judge/):
 rule-correct -> 1; boxed atomic answer clearly different from atomic GT -> 0; else LLM judge (+veto).
 usage: python geo3k_judge.py build   -> todo.jsonl + labels.json
        python geo3k_judge.py agg     -> summary.json (rule / judge per model)"""
 import json, re, glob, hashlib, sys
 from pathlib import Path
-G = Path('/path/to/mmr1/outside_bench/geo3k'); J = '/path/to/llm_judge'
+G = Path('/path/to/mmr1/outside_bench/geo3k'); J = str(Path(__file__).resolve().parent / 'llm_judge')
 MODELS = ['ao', 'gr']
 W = {'zero':'0','one':'1','two':'2','three':'3','four':'4','five':'5','six':'6','seven':'7','eight':'8','nine':'9','ten':'10','true':'yes','false':'no'}
 def norm(x):

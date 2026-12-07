@@ -17,7 +17,8 @@ and consistency across the pair with the usual answer-only reward.
 | `data_prep/` | builds the training/test parquet files; `prepare_vlm_pairs.py` keeps both images of a pair in one batch |
 | `data_samples/` | 30 counterfactual pairs from the test split (one per problem family, 60 images) and `SCHEMA.md`, which documents every field |
 | `train/` | launch scripts for the grounding run and the answer-only runs |
-| `eval/` | pair test (`eval_vlm_pairs.py`), outside benchmarks (`math_bench.py`), Geometry3K judging, failure-type labelling, and `report_stats.py`, which computes the numbers in the report |
+| `eval/` | pair test (`eval_vlm_pairs.py`), outside benchmarks (`math_bench.py`), Geometry3K (`run_geo3k.sh`, `geo3k_judge.py`, `judge_geo3k.sh`), failure-type labelling, and `report_stats.py`, which computes the numbers in the report |
+| `eval/llm_judge/` | the LLM judge used on Geometry3K: prompt (`judge_prompt.py`), runner (`judge_run.py`) and a rule-based post-check (`veto.py`) |
 | `results/` | per-response predictions and summaries for every evaluated model |
 
 ## Training framework
@@ -60,6 +61,20 @@ see `data_prep/generator/README.md`.
 ## Setup and reproduction
 
 The steps below are in the order we ran them. Paths in the scripts are placeholders (`/path/to/...`).
+
+**Environment.** We used Linux with NVIDIA RTX A6000 GPUs (48 GB), CUDA 12.8 and these versions:
+
+| | Training | Evaluation | LLM judge |
+|---|---|---|---|
+| Python | 3.12.7 | 3.10.22 | vLLM 0.17 container |
+| torch | 2.8.0 (cu128) | 2.7.0 | |
+| vllm | 0.11.0 | 0.9.1 | 0.17 |
+| transformers | 4.57.0 | 4.52.4 | |
+| other | ray 2.56.1, flash-attn 2.8.3, datasets 5.0.0, mathruler 0.1.0, qwen-vl-utils 0.0.14 | datasets 3.6.0, mathruler 0.1.0 | |
+
+Base model: `Qwen/Qwen2.5-VL-3B-Instruct`, revision `66285546d2b821cf421d4f5eb2576359d3770cd3`.
+Judge model: Qwen3.8-27B (FP8), text-only, temperature 0. The data generator has its own environment
+(`data_prep/generator/environment.yml`).
 
 **1. Generate the data.**
 
@@ -106,6 +121,12 @@ python scripts/eval_vlm_pairs.py --model <checkpoint> --output-dir results/pair_
 # MathVision / MathVerse / MathVista (100 problems each), then the LLM judge
 python scripts/math_bench.py gen   <checkpoint> results/outside/<name>
 python scripts/math_bench.py judge <judge model> results/outside/<name>
+
+# Geometry3K test set (601 problems, 8 samples each) with the CFPO evaluation code, then rule + LLM judge
+bash scripts/run_geo3k.sh ao|gr <gpu>                 # generation with the CFPO runner (Yu et al., CFPO, ICML 2026)
+python eval/geo3k_judge.py build                      # rule check; writes the responses the judge must grade
+bash eval/judge_geo3k.sh <gpu> 0 1                    # LLM judge (eval/llm_judge/judge_prompt.py)
+python eval/geo3k_judge.py agg                        # rule-only and judged accuracy
 
 # numbers reported in the paper (run from this repository; reads results/)
 python eval/report_stats.py
