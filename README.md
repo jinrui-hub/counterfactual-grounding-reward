@@ -13,7 +13,9 @@ and consistency across the pair with the usual answer-only reward.
 |---|---|
 | `reward/` | `counterfactual_grounding.py` (grounding reward and its answer-only variant), `synthetic_geometry.py` (answer-only reward on single images), `test_reward.py` |
 | `prompts/` | `math.jinja` (plain prompt), `i_see_math.jinja` ("I see" prompt) |
+| `data_prep/generator/` | the problem generator (`math_simulator.py`), its pinned environment, and the commands that regenerate the full dataset |
 | `data_prep/` | builds the training/test parquet files; `prepare_vlm_pairs.py` keeps both images of a pair in one batch |
+| `data_samples/` | 30 counterfactual pairs from the test split (one per problem family, 60 images) and `SCHEMA.md`, which documents every field |
 | `train/` | launch scripts for the grounding run and the answer-only runs |
 | `eval/` | pair test (`eval_vlm_pairs.py`), outside benchmarks (`math_bench.py`), Geometry3K judging, failure-type labelling, and `report_stats.py`, which computes the numbers in the report |
 | `results/` | per-response predictions and summaries for every evaluated model |
@@ -50,4 +52,64 @@ because the judge was given angle names in a vertex-first canonical form.
 
 ## Data
 
-The generated geometry pairs are not included in this repository; see the Data section of the report.
+The full dataset (2,100 training and 600 test problems, each with a counterfactual twin; about 575 MB)
+is not stored here. `data_samples/` holds 30 test pairs, one per problem family, with the schema in
+`data_samples/SCHEMA.md`. The full dataset can be regenerated deterministically with the generator;
+see `data_prep/generator/README.md`.
+
+## Setup and reproduction
+
+The steps below are in the order we ran them. Paths in the scripts are placeholders (`/path/to/...`).
+
+**1. Generate the data.**
+
+```sh
+cd data_prep/generator
+conda env create -f environment.yml && conda activate manim-tikz
+# then run the four generation commands and the verification command in data_prep/generator/README.md
+```
+
+This writes `out/vlm/{train,test}` (single-image problems) and `out/vlm_pairs/{train,test}` (pairs).
+
+**2. Set up the training code.** Install the EasyR1/veRL-based code base of Zhang et al. (see
+"Training framework" above) following its own instructions, then copy our files into it:
+
+```sh
+cp reward/*.py        <code base>/examples/reward_function/
+cp prompts/*.jinja    <code base>/examples/format_prompt/
+cp data_prep/*.py train/*.sh eval/*.py eval/*.sh  <code base>/scripts/
+```
+
+**3. Build the training files.**
+
+```sh
+mkdir dataset && mv out dataset/ && zip -qr dataset.zip dataset/out/vlm      # prepare_synthetic_geometry.py reads dataset.zip
+python scripts/prepare_synthetic_geometry.py                               # single-image parquet for the answer-only run
+(cd dataset/out && zip -qr ../../vlm_pairs.zip vlm_pairs)                   # pack the pair folders
+python scripts/prepare_vlm_pairs.py --zip vlm_pairs.zip --out vlm_pairs_runtime --epochs 8 --seed 1
+```
+
+**4. Train** (60 steps each; about 31 hours on four 48 GB GPUs).
+
+```sh
+bash scripts/run_synthetic_geometry_grpo_3b_2gpu.sh                       # answer-only reward
+CF_GPUS=0,1,2,3 bash scripts/run_vlm_pairs_grounding_3b_miata60.sh        # grounding reward; also runs the pair test
+```
+
+**5. Evaluate.**
+
+```sh
+# pair test (600 pairs); use prompts/i_see_math.jinja for the grounding model
+python scripts/eval_vlm_pairs.py --model <checkpoint> --output-dir results/pair_test/<name> \
+    --data vlm_pairs_runtime/test.parquet --template examples/format_prompt/math.jinja
+
+# MathVision / MathVerse / MathVista (100 problems each), then the LLM judge
+python scripts/math_bench.py gen   <checkpoint> results/outside/<name>
+python scripts/math_bench.py judge <judge model> results/outside/<name>
+
+# numbers reported in the paper (run from this repository; reads results/)
+python eval/report_stats.py
+```
+
+Our outputs for every step-5 command are in `results/`, so `eval/report_stats.py` can be run without
+retraining.

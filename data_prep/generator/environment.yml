@@ -1,0 +1,20 @@
+# Recommended environment for math_simulator.py (all backends, incl. the tectonic TeX engine).
+# conda-forge supplies the non-Python pieces pip cannot: tectonic, cairo, pango, ffmpeg.
+#
+#   conda env create -f environment.yml && conda activate manim-tikz
+#   # or, without conda (no sudo), from this directory:
+#   #   micromamba create -y -p ./.env -f environment.yml && ./.env/bin/python math_simulator.py --list-backends
+#
+# Pinned to the versions that built out/vlm (python 3.11.16, tectonic 0.17.0, pymupdf 1.28.0).
+# The first tectonic compile downloads its TeX bundle (needs network, ~1-3 min).
+name: manim-tikz
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - tectonic=0.17.0     # TikZ backend: .tex -> PDF (the backend the dataset uses)
+  - pymupdf=1.28.0      # TikZ backend: PDF -> PNG
+  - pillow=12.3.0       # image checks during --vlm verification
+  - matplotlib=3.11.2   # matplotlib backend (fallback renderer)
+  - numpy=2.4.6
+  - manim=0.20.1        # manim backend (pulls in cairo, pango, manimpango, ffmpeg)

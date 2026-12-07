@@ -1,6 +1,6 @@
 import json, random, re, os, glob
 from collections import defaultdict
-R='/path/to/mmr1'; O=R+'/outputs/vlm_pairs_3b'
+R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','results'); O=R+'/pair_test'  # reads this repository's results/ folder
 def load(n): return [json.loads(l) for l in open(f'{O}/{n}/predictions.jsonl')]
 names=['untrained','untrained_i_see_prompt','answer_only_step10','answer_only_step20','answer_only_step60','grounding_step10','grounding_step20','grounding_step60','grounding_step10_plain_prompt','grounding_step20_plain_prompt','grounding_step60_plain_prompt']
 P={}
@@ -44,19 +44,7 @@ print('--- outside')
 for m in ['untrained','answer_only_step60','grounding_step60']:
     out=[]
     for b in ['mathvision','mathverse','mathvista']:
-        rr=[json.loads(l) for l in open(f'{R}/outside_bench/{m}/{b}_judged.jsonl')]
+        rr=[json.loads(l) for l in open(f'{R}/outside/{m}/{b}_judged.jsonl')]
         out.append('%s %d/%d boxed %d'%(b,sum(r['judge']=='Yes' for r in rr),len(rr),sum('\\boxed{' in r['output'] for r in rr)))
     print(m,*out)
-print('--- geo3k'); print(open(R+'/outside_bench/geo3k/summary.json').read())
-print('--- train logs')
-def g(d,k):
-    for kk,v in d.items():
-        if isinstance(v,dict):
-            r=g(v,k)
-            if r is not None: return r
-        elif kk==k: return v
-for c in ['miata_full_b512','answer_only_retrain_step20']:
-    L=[json.loads(l) for l in open(f'{R}/checkpoints/{c}/experiment_log.jsonl')]
-    print(c,len(L)); print(json.dumps(L[-1])[:1500])
-    for d in L:
-        if d.get('step') in (1,5,10,20,30,40,50,60): print(d.get('step'),{k:round(g(d,k),3) for k in ['overall','accuracy','format','see','pair','foil','twin_missing'] if g(d,k) is not None})
+print('--- geo3k'); print(open(R+'/outside/geo3k_summary.json').read())

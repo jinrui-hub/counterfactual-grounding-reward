@@ -1,0 +1,18 @@
+# pip requirements for math_simulator.py (Python >= 3.10; out/vlm was built with 3.11).
+#   pip install -r requirements.txt
+# environment.yml (conda-forge) is the easier route: it also installs tectonic.
+#
+# Not pip-installable, but needed by the TikZ backend (the one the dataset uses):
+#   tectonic 0.17  ->  brew install tectonic  |  conda install -c conda-forge tectonic
+#                      |  https://tectonic-typesetting.github.io
+#   (lualatex/xelatex/pdflatex from TeX Live also work, but render slightly different pixels)
+# The core (geometry, verification, --selftest, --tex-only) needs only the standard library.
+
+pymupdf==1.28.0       # TikZ backend: PDF -> PNG
+pillow==12.3.0        # image checks during --vlm verification
+matplotlib==3.11.2    # matplotlib backend (fallback renderer)
+numpy==2.4.6
+
+# Optional manim backend. pip builds it against system cairo + pango, so install those first
+# (macOS: brew install cairo pango pkg-config; Debian/Ubuntu: apt install libcairo2-dev libpango1.0-dev pkg-config).
+# manim==0.20.1
